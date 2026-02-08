@@ -42,9 +42,16 @@ after_commit :send_confirmation_email, on: :create
   end
   private
 
-  def generate_order_number
-    self.order_number ||= "ORD-#{Time.current.strftime('%Y%m%d')}-#{SecureRandom.hex(4).upcase}"
-  end
+def generate_order_number
+    # Return if already exists
+    return if order_number.present?
+
+    # Loop until we find a number that doesn't exist in the DB
+    loop do
+      self.order_number = "ORD-#{Time.current.strftime('%Y%m%d')}-#{SecureRandom.hex(4).upcase}"
+      break unless Order.exists?(order_number: order_number)
+    end
+end
 
   def delivery_date_cannot_be_in_the_past
     if required_delivery_date.present? && required_delivery_date < Date.today
