@@ -193,7 +193,7 @@ The `db:seed` file populates the database with the following test accounts:
 | Role | Email | Password |
 |:-----|:------|:---------|
 | **Admin** | `admin@unionswiss.com` | `admin123` |
-| **Distributor 1** | `orders@capebeauty.co.za` | `cape123` |
+| **Distributor 1** | `orders@america.com` | `america123` |
 | **Distributor 2** | `purchasing@wellnessza.com` | `wellness123` |
 
 ## 🎯 Core Functionality
@@ -204,11 +204,8 @@ The `db:seed` file populates the database with the following test accounts:
 - **SKU Configuration:** Associate products with distributors and set custom pricing
 - **User Management:** Create and manage admin and distributor users
 - **Order Overview:** View all orders from all distributors with advanced filtering
-- **Analytics Dashboard:** View revenue, order trends, and top performers
-- **Audit Log:** Track all system changes with full history
 
 ### For Distributor Users
-- **Personalized Dashboard:** View your company's order statistics
 - **Available Products:** Browse SKUs configured specifically for your distributor
 - **Place Orders:** 
   - Select multiple products
@@ -238,12 +235,11 @@ Beyond the core requirements, the following enhancements have been added:
   - Delivery date range
   - Sorting by multiple criteria
 - **Pagy Pagination:** Efficient pagination across all list views
+**Please Note that not all views with a list have pagination and filtering** 
 
 ### 3. Comprehensive Testing (RSpec)
 - **Model Tests:** Validations, associations, business logic
 - **Request Tests:** Controller behavior and routing
-- **Factory Bot:** Clean test data generation
-- **Code Coverage:** SimpleCov integration
 - Automated through CI/CD pipeline using GitHub Actions
 
 ### 4. PDF Export
@@ -278,7 +274,12 @@ Beyond the core requirements, the following enhancements have been added:
 - **Bootstrap Icons:** Professional iconography throughout
 - **Responsive Design:** Mobile-friendly layouts
 - **Flash Notifications:** Color-coded success/error messages
-- **Sticky Order Summary:** Always-visible order totals while scrolling
+
+### 9. Other Extras
+- **Analytics Dashboard:** View revenue, order trends, and top performers
+- **Audit Log:** Track all system changes with full history
+- **Personalized Dashboard:** View your company's order statistics
+
 
 ## 📝 Notes
 
@@ -287,7 +288,7 @@ Beyond the core requirements, the following enhancements have been added:
 - The system prevents negative pallet quantities and validates all required fields
 - User-friendly error messages guide users when validation fails
 - Order totals are automatically calculated and stored
-- All monetary values are in ZAR (South African Rand)
+
 
 ## ✅ Running Tests
 
@@ -296,16 +297,6 @@ This project uses **RSpec** for testing. To run the full test suite:
 bundle exec rspec
 ```
 
-Run tests with documentation format:
-```bash
-bundle exec rspec --format documentation
-```
-
-Generate coverage report:
-```bash
-bundle exec rspec
-# View coverage report at coverage/index.html
-```
 
 ## 📊 Project Structure
 ```
@@ -322,14 +313,10 @@ app/
 └── services/           # Service objects (e.g., PDF generation)
 
 spec/
-├── factories/          # FactoryBot factories
 ├── models/             # Model tests
-├── requests/           # Controller/integration tests
 └── system/             # End-to-end system tests
 ```
 
 ---
 
-**Developed for Union Swiss Technical Assessment**
 
-For questions or issues, please contact: craig@unionswiss.com
