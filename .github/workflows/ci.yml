@@ -1,23 +1,52 @@
 name: Rails Tests
 
-on: [push, pull_request]
+on: 
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    
+    env:
+      RAILS_ENV: test
+      DATABASE_URL: sqlite3:db/test.sqlite3
+    
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Install Ruby and gems
+        uses: actions/checkout@v4
+      
+      - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
+          ruby-version: '3.3.6'  # Match your local Ruby version
           bundler-cache: true
-
+      
+      - name: Install dependencies
+        run: |
+          gem install bundler
+          bundle install --jobs 4 --retry 3
+      
       - name: Set up database
         run: |
-          bin/rails db:schema:load
-
-      - name: Run tests
+          bundle exec rails db:create RAILS_ENV=test
+          bundle exec rails db:schema:load RAILS_ENV=test
+      
+      - name: Run RSpec tests
         run: |
-          bundle exec rspec
+          bundle exec rspec --format documentation --format RspecJunitFormatter --out tmp/rspec-results.xml
+      
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rspec-results
+          path: tmp/rspec-results.xml
+      
+      - name: Test Summary
+        if: always()
+        run: |
+          echo "✅ Tests completed!"
+          bundle exec rspec --format progress

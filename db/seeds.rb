@@ -15,16 +15,24 @@ User.create!(
 )
 
 puts "\nCreating Distributors..."
-cape_beauty = Distributor.create!(name: 'Cape Beauty Supplies', currency: 'ZAR')
-wellness = Distributor.create!(name: 'Wellness Distribution SA', currency: 'USD')
+american_beauty = Distributor.create!(
+  name: 'American Beauty Distributors',
+  currency: 'USD'
+)
+
+wellness = Distributor.create!(
+  name: 'Wellness ZA',
+  currency: 'ZAR'
+)
 
 # Distributor Users
+puts "\nCreating Distributor Users..."
 User.create!(
-  email: 'orders@capebeauty.co.za',
-  password: 'cape123',
-  password_confirmation: 'cape123',
+  email: 'orders@america.com',
+  password: 'america123',
+  password_confirmation: 'america123',
   user_type: 'distributor',
-  distributor: cape_beauty
+  distributor: american_beauty
 )
 
 User.create!(
@@ -36,57 +44,89 @@ User.create!(
 )
 
 puts "\nCreating Products..."
-bio_oil = Product.create!(
-  name: 'Bio-Oil Skincare Oil',
-  description: 'Specialist skincare product that helps improve the appearance of scars.'
+bio_oil_60 = Product.create!(
+  name: 'Bio-Oil Skincare Oil 60ml',
+  description: 'Specialist skincare product that helps improve the appearance of scars, stretch marks and uneven skin tone.'
 )
 
-dry_skin = Product.create!(
-  name: 'Bio-Oil Dry Skin Gel',
-  description: 'Clinically proven to moisturize dry skin.'
+bio_oil_125 = Product.create!(
+  name: 'Bio-Oil Skincare Oil 125ml',
+  description: 'Specialist skincare oil in larger format. Helps improve the appearance of scars, stretch marks and uneven skin tone.'
+)
+
+bio_oil_200 = Product.create!(
+  name: 'Bio-Oil Skincare Oil 200ml',
+  description: 'Economy size Bio-Oil for long-term skincare treatment. Clinically proven to improve skin appearance.'
 )
 
 puts "\nCreating SKUs (Product + Distributor intersection)..."
 
-# SKUs for Cape Beauty Supplies
+# SKUs for American Beauty Distributors
 Sku.create!(
-  product: bio_oil,
-  distributor: cape_beauty,
-  name: bio_oil.name, # Requirement: Name derived from product
+  product: bio_oil_60,
+  distributor: american_beauty,
+  name: bio_oil_60.name,
   sku_code: 'CAP-BIO-60',
   currency: 'ZAR',
-  price: 89.99
+  price: 150.00
 )
 
 Sku.create!(
-  product: dry_skin,
-  distributor: cape_beauty,
-  name: dry_skin.name,
-  sku_code: 'CAP-DRY-50',
-    currency: 'ZAR',
-  price: 79.99
+  product: bio_oil_125,
+  distributor: american_beauty,
+  name: bio_oil_125.name,
+  sku_code: 'CAP-BIO-125',
+  currency: 'ZAR',
+  price: 250.00
 )
 
-# SKUs for Wellness Distribution SA
-# Notice Wellness has a different price and code for the same Product
 Sku.create!(
-  product: bio_oil,
+  product: bio_oil_200,
+  distributor: american_beauty,
+  name: bio_oil_200.name,
+  sku_code: 'CAP-BIO-200',
+  currency: 'ZAR',
+  price: 350.00
+)
+
+# SKUs for Wellness ZA
+Sku.create!(
+  product: bio_oil_60,
   distributor: wellness,
-  name: bio_oil.name,
+  name: bio_oil_60.name,
   sku_code: 'WEL-BIO-60',
-    currency: 'ZAR',
-
-  price: 85.00
+  currency: 'ZAR',
+  price: 145.00
 )
 
 Sku.create!(
-  product: dry_skin,
+  product: bio_oil_125,
   distributor: wellness,
-  name: dry_skin.name,
-  sku_code: 'WEL-DRY-50',
-    currency: 'USD',
-
-  price: 75.00
+  name: bio_oil_125.name,
+  sku_code: 'WEL-BIO-125',
+  currency: 'ZAR',
+  price: 245.00
 )
 
-puts "Created #{Product.count} products with #{Sku.count} unique Distributor SKUs."
+Sku.create!(
+  product: bio_oil_200,
+  distributor: wellness,
+  name: bio_oil_200.name,
+  sku_code: 'WEL-BIO-200',
+  currency: 'ZAR',
+  price: 340.00
+)
+
+puts "\n✅ Seed data created successfully!"
+puts "-----------------------------------"
+puts "📦 Products: #{Product.count}"
+puts "🏢 Distributors: #{Distributor.count}"
+puts "🏷️  SKUs: #{Sku.count}"
+puts "👤 Users: #{User.count}"
+puts "   - Admin: #{User.where(user_type: 'admin').count}"
+puts "   - Distributors: #{User.where(user_type: 'distributor').count}"
+puts "-----------------------------------"
+puts "\n🔑 Login Credentials:"
+puts "Admin: admin@unionswiss.com / admin123"
+puts "Distributor 1: orders@america.com / america123"
+puts "Distributor 2: purchasing@wellnessza.com / wellness123"
