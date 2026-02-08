@@ -37,10 +37,26 @@ module Admin
     def edit
     end
 
-    def update
-      if @distributor.update(distributor_params)
+def update
+      # 1. Convert params to a mutable Hash so we can modify it
+      clean_params = distributor_params.to_h
+
+      # 2. Check if we have nested users_attributes
+      if clean_params["users_attributes"].present?
+        # Iterate over each user (Rails uses a Hash with keys like "0", "1" for nested forms)
+        clean_params["users_attributes"].each do |_index, user_attrs|
+          # 3. If the password field is blank/empty, remove it entirely
+          if user_attrs["password"].blank?
+            user_attrs.delete("password")
+            # If you have password_confirmation, delete that too
+            user_attrs.delete("password_confirmation")
+          end
+        end
+      end
+
+      # 4. Pass the "cleaned" params to the update method
+      if @distributor.update(clean_params)
         flash[:notice] = "Distributor updated successfully."
-        # Redirects back to the list after editing
         redirect_to admin_distributors_path
       else
         flash.now[:alert] = "Failed to update distributor."

@@ -108,6 +108,7 @@
                           </button>
                           <%= number_field_tag "order[items][#{sku.id}][quantity]", 0, 
                               min: 0, 
+                              max: 100,
                               class: "form-control text-center quantity-input fw-bold", 
                               data: { sku_id: sku.id },
                               style: "max-width: 80px;" %>

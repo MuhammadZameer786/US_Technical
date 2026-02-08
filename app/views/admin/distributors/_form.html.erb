@@ -43,9 +43,8 @@
 
         <div class="mb-3">
           <%= user_fields.label :password, class: "form-label" %>
-          <%= user_fields.password_field :password, class: "form-control", required: true %>
-        </div>
-      <% end %>
+          <%= user_fields.password_field :password, placeholder: "Leave blank to keep current" %>
+  <% end %>
     </div>
   </div>
 
