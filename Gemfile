@@ -72,7 +72,7 @@ group :development, :test do
   # my own additions
   gem "rspec-rails"
   gem "factory_bot_rails"
-  gem "pagy", "~> 9.3"
+  gem "pagy", "~> 43.3"
   gem "ransack"
   gem "prawn"
 gem "prawn-table"
